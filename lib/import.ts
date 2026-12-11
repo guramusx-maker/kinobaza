@@ -52,7 +52,6 @@ export async function importMovie(tmdbId: number) {
     countries: (ka.production_countries ?? []).map(c => c.name).join(', '),
     languages: (en.spoken_languages ?? []).map(l => l.english_name || l.name).join(', '),
     trailerKey: trailer?.key ?? null,
-    genres: { set: genreIds },
   };
 
   const existing = await prisma.movie.findUnique({ where: { tmdbId } });
@@ -62,6 +61,7 @@ export async function importMovie(tmdbId: number) {
       where: { id: existing.id },
       data: {
         ...common,
+        genres: { set: genreIds },
         titleKa: existing.titleKa || titleKa,
         overviewKa: existing.overviewKa || overviewKa,
       },
@@ -70,7 +70,7 @@ export async function importMovie(tmdbId: number) {
     const base = slugify(en.title) || slugify(en.original_title) || 'film';
     let slug = year ? `${base}-${year}` : base;
     if (await prisma.movie.findUnique({ where: { slug } })) slug = `${slug}-${tmdbId}`;
-    movie = await prisma.movie.create({ data: { ...common, tmdbId, slug, titleKa, overviewKa } });
+    movie = await prisma.movie.create({ data: { ...common, genres: { connect: genreIds }, tmdbId, slug, titleKa, overviewKa } });
   }
 
   // მონაწილეები
