@@ -5,11 +5,16 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/db';
 import { COOKIE, requireAdmin, sessionToken } from '@/lib/auth';
-import { importMovie } from '@/lib/import';
-import { parseTmdbId } from '@/lib/tmdb';
+import { importTitle } from '@/lib/import';
+import { startPopularImport } from '@/lib/bulk';
+import { parseTmdbRef, type Kind } from '@/lib/tmdb';
 import { slugify } from '@/lib/slug';
+import { titleHref } from '@/lib/format';
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
+function back(path: string, msg: string): never {
+  redirect(`${path}?msg=${encodeURIComponent(msg)}`);
+}
 
 export async function loginAction(form: FormData) {
   const token = await sessionToken();
@@ -28,17 +33,26 @@ export async function logoutAction() {
 
 export async function importAction(form: FormData) {
   await requireAdmin();
-  const id = parseTmdbId(str(form, 'tmdb'));
-  if (!id) redirect('/admin?msg=' + encodeURIComponent('TMDB ID ან ბმული ვერ ამოვიცანი'));
-  let movieId: number;
+  const kind: Kind = str(form, 'kind') === 'tv' ? 'tv' : 'movie';
+  const ref = parseTmdbRef(str(form, 'tmdb'), kind);
+  if (!ref) back('/admin', 'TMDB ID ან ბმული ვერ ამოვიცანი');
+  let id: number;
   try {
-    const m = await importMovie(id);
-    movieId = m.id;
-    if (m.published) revalidateMovie(m.slug);
+    const m = await importTitle(ref.kind, ref.id);
+    id = m.id;
+    if (m.published) revalidateTitle(m);
   } catch (e) {
-    redirect('/admin?msg=' + encodeURIComponent('იმპორტი ვერ მოხერხდა: ' + (e as Error).message));
+    back('/admin', 'იმპორტი ვერ მოხერხდა: ' + (e as Error).message);
   }
-  redirect(`/admin/edit/${movieId}?msg=` + encodeURIComponent('იმპორტირებულია TMDB-დან'));
+  back(`/admin/edit/${id}`, 'იმპორტირებულია TMDB-დან');
+}
+
+export async function bulkImportAction(form: FormData) {
+  await requireAdmin();
+  const clamp = (v: string) => Math.min(200, Math.max(0, Number(v) || 0));
+  const started = startPopularImport(clamp(str(form, 'movies')), clamp(str(form, 'tv')), form.get('publish') === 'on');
+  revalidatePath('/');
+  back('/admin', started ? 'მასობრივი იმპორტი დაიწყო — პროგრესი ქვემოთ ჩანს' : 'იმპორტი უკვე მიმდინარეობს');
 }
 
 export async function saveAction(form: FormData) {
@@ -62,24 +76,23 @@ export async function saveAction(form: FormData) {
       },
     });
   } catch {
-    redirect(`/admin/edit/${id}?msg=` + encodeURIComponent('ეს slug უკვე დაკავებულია — აირჩიე სხვა'));
+    back(`/admin/edit/${id}`, 'ეს slug უკვე დაკავებულია — აირჩიე სხვა');
   }
-  revalidateMovie(old.slug);
-  if (slug !== old.slug) revalidateMovie(slug);
-  redirect(`/admin/edit/${id}?msg=` + encodeURIComponent('შენახულია'));
+  revalidateTitle(old);
+  if (slug !== old.slug) revalidateTitle({ kind: old.kind, slug });
+  back(`/admin/edit/${id}`, 'შენახულია');
 }
 
 export async function deleteAction(form: FormData) {
   await requireAdmin();
   const m = await prisma.movie.delete({ where: { id: Number(str(form, 'id')) } });
-  revalidateMovie(m.slug);
-  redirect('/admin?msg=' + encodeURIComponent(`„${m.titleKa || m.title}“ წაიშალა`));
+  revalidateTitle(m);
+  back('/admin', `„${m.titleKa || m.title}“ წაიშალა`);
 }
 
-function revalidateMovie(slug: string) {
-  revalidatePath(`/film/${slug}`);
+function revalidateTitle(m: { kind: string; slug: string }) {
+  revalidatePath(titleHref(m));
   revalidatePath('/');
-  revalidatePath('/sitemap.xml');
   revalidatePath('/genre/[slug]', 'page');
   revalidatePath('/person/[slug]', 'page');
 }

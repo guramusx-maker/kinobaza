@@ -7,9 +7,11 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ფილმიც და სერიალიც ერთ ცხრილშია: kind = "movie" | "tv"
 model Movie {
   id              Int      @id @default(autoincrement())
-  tmdbId          Int      @unique
+  kind            String   @default("movie")
+  tmdbId          Int
   imdbId          String?
   slug            String   @unique
   title           String                 // ინგლისური სათაური (TMDB)
@@ -30,12 +32,19 @@ model Movie {
   countries       String   @default("")
   languages       String   @default("")
   trailerKey      String?                // YouTube ვიდეოს ID
+  popularity      Float?
+  seasons         Int?                   // სერიალი
+  episodes        Int?                   // სერიალი
+  status          String   @default("")
+  networks        String   @default("")  // სერიალი: არხი / პლატფორმა
   published       Boolean  @default(false)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
   genres          Genre[]
   credits         Credit[]
 
+  @@index([kind, tmdbId]) // უნიკალურობას იმპორტის კოდი ამოწმებს
+  @@index([published, kind, popularity])
   @@index([published, year])
 }
 
@@ -60,7 +69,7 @@ model Credit {
   id        Int    @id @default(autoincrement())
   movieId   Int
   personId  Int
-  role      String // CAST | DIRECTOR | WRITER
+  role      String // CAST | DIRECTOR | WRITER | CREATOR
   character String @default("")
   order     Int    @default(0)
   movie     Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)

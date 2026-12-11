@@ -1,41 +1,136 @@
-:root{--bg:#120c0d;--panel:#1e1517;--ink:#f3ebe6;--mute:#a99a98;--line:#33262a;--red:#d1243b;--gold:#f0b429}
+:root{
+  --navy:#0d253f;--navy2:#032541;--teal:#01b4e4;--green:#90cea1;
+  --bg:#fff;--ink:#000;--mute:#6b7280;--line:#e3e3e3;--soft:#f4f6f8;
+  --grad:linear-gradient(to right,var(--green) 0%,var(--teal) 100%);
+  --shadow:0 2px 8px rgb(0 0 0/.1);
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Georgian",system-ui,sans-serif}
-a{color:inherit}
-h1,h2,h3{font-family:"Noto Serif Georgian",Georgia,serif;line-height:1.15;margin:0 0 .4em}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.site-head{background:#0b0708;border-bottom:4px solid var(--red)}
-.site-head .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:16px}
-.logo{font:900 28px "Noto Serif Georgian",serif;text-decoration:none}.logo b{color:var(--red)}
-.site-head form{flex:1 1 240px;display:flex}
-input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian","Source Sans 3",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--teal)}
+h1,h2,h3{line-height:1.2;margin:0 0 .4em;font-weight:700}
+h2{font-size:22px}
+.wrap{max-width:1300px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ჰედერი */
+.site-head{background:var(--navy2);color:#fff;position:sticky;top:0;z-index:20}
+.site-head .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;min-height:64px}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo:hover{color:transparent}
+.site-head nav{display:flex;gap:20px;font-weight:600}
+.site-head nav a:hover{color:var(--teal)}
+.site-head form{margin-inline-start:auto;flex:0 1 320px}
+.site-head input{background:rgb(255 255 255/.12);border:0;color:#fff;border-radius:20px}
+.site-head input::placeholder{color:rgb(255 255 255/.65)}
+
+/* ფორმები და ღილაკები */
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;width:100%}
 textarea{min-height:140px;resize:vertical}
-button,.btn{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-main{padding-block:28px 64px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px 16px}
-.card{text-decoration:none;display:block}
-.poster{aspect-ratio:2/3;border-radius:10px;overflow:hidden;position:relative;background:#2a1d20}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pri{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.pri:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+
+main{padding-block:0 64px}
+main.pad{padding-top:30px}
+
+/* მთავარი გვერდის ბანერი */
+.welcome{position:relative;overflow:hidden;color:#fff;background:linear-gradient(to right,rgb(3 37 65/.92),rgb(3 37 65/.55)),var(--navy);background-size:cover;background-position:center;padding:48px 0 44px}
+.welcome h1{font-size:clamp(34px,5vw,48px);font-weight:800;margin:0}
+.welcome p{font-size:clamp(18px,2.5vw,28px);font-weight:600;margin:4px 0 28px}
+.welcome form{display:flex;background:#fff;border-radius:30px;overflow:hidden;max-width:100%}
+.welcome input{border:0;border-radius:0;padding:14px 22px;font-size:17px}
+.welcome button{border:0;border-radius:30px;background:var(--grad);color:#fff;padding:0 28px;min-height:50px}
+
+/* ჰორიზონტალური რიგები */
+.shelf{padding-top:30px}
+.shelf-head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:12px}
+.shelf-head h2{margin:0}
+.scroller{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.scroller>*{flex:0 0 150px;scroll-snap-align:start}
+.fade{position:relative}
+.fade::after{content:"";position:absolute;top:0;right:0;width:60px;height:calc(100% - 18px);background:linear-gradient(to right,rgb(255 255 255/0),#fff);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{font-size:14px;font-weight:600;padding:5px 14px;border-radius:20px;border:1px solid var(--navy2)}
+.chips a:hover{background:var(--navy2);color:#fff}
+
+/* ფილმის ბარათი */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:30px 20px}
+.card{display:block;border-radius:8px}
+.poster{aspect-ratio:2/3;border-radius:8px;overflow:hidden;position:relative;background:#dbdbdb;box-shadow:var(--shadow)}
 .poster img{width:100%;height:100%;object-fit:cover}
-.card h3{font:600 15px/1.3 "Noto Sans Georgian",sans-serif;margin:10px 0 2px}
+.card .meta{position:relative;padding:26px 8px 0}
+.card .ring{position:absolute;top:-19px;left:8px}
+.card h3{font-size:15px;font-weight:700;margin:0;line-height:1.3}
+.card h3:hover{color:var(--teal)}
 .card p,.mute{color:var(--mute);font-size:14px;margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chips a,.chips span{font-size:14px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none}
-.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero .poster{max-width:240px}}
-.hero h1{font-size:clamp(30px,5vw,48px)}
-.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0}
-.facts dt{color:var(--mute)}.facts dd{margin:0}
-.rating{font-size:26px;font-weight:800;color:var(--gold)}
-.video{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;background:#000}
-section{margin-top:40px}
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
-.people a{text-decoration:none}.people img{border-radius:10px;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;background:#2a1d20}
-.people b{display:block;font-size:14px;margin-top:6px}.people span{font-size:13px;color:var(--mute)}
-.site-foot{border-top:1px solid var(--line);padding-block:24px;color:var(--mute);font-size:14px}
+
+/* რეიტინგის რგოლი */
+.ring{width:38px;height:38px;border-radius:50%;background:#081c22;display:grid;place-items:center;flex:none}
+.ring svg{grid-area:1/1;width:34px;height:34px;transform:rotate(-90deg)}
+.ring b{grid-area:1/1;color:#fff;font-size:12px;font-weight:700}
+.ring b sup{font-size:6px}
+.ring.lg{width:64px;height:64px}.ring.lg svg{width:58px;height:58px}.ring.lg b{font-size:20px}.ring.lg b sup{font-size:9px}
+
+/* ფილმის გვერდის hero */
+.backdrop{position:relative;color:#fff;background:var(--navy2);overflow:hidden}
+.backdrop>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right top}
+.backdrop::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgb(10 31 52/1) calc((50vw - 170px) - 340px),rgb(10 31 52/.84) 50%,rgb(10 31 52/.84) 100%);z-index:1}
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;padding-block:30px}
+.hero .poster{box-shadow:0 4px 20px rgb(0 0 0/.4)}
+.hero h1{font-size:clamp(28px,3.4vw,36px);font-weight:700;margin:0}
+.hero h1 span{font-weight:400;opacity:.8}
+.facts-line{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:4px 0 20px}
+.facts-line .cert{border:1px solid rgb(255 255 255/.6);border-radius:2px;padding:0 5px;font-size:14px}
+.facts-line a:hover{color:var(--green)}
+.score{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.score b{font-size:16px;line-height:1.2}
+.play{color:#fff;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.play:hover{color:var(--green)}
+.tagline{font-style:italic;opacity:.75;margin:0 0 8px;font-size:17px}
+.hero h3{font-size:20px;margin:0 0 6px}
+.hero .overview p{margin:0}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;margin-top:22px}
+.crew b{display:block}.crew span{font-size:14px}
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:20px}
+  .hero .poster{max-width:180px}
+  .backdrop::before{background:rgb(10 31 52/.9)}
+}
+
+/* ფილმის გვერდის ქვედა ნაწილი */
+.columns{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;padding-top:30px}
+@media(max-width:900px){.columns{grid-template-columns:minmax(0,1fr)}}
+.person-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.person-card .ph{aspect-ratio:2/3;position:relative;background:#dbdbdb}
+.person-card .ph img{object-fit:cover}
+.person-card div.t{padding:10px}
+.person-card b{display:block;font-size:15px;line-height:1.3}
+.person-card span{font-size:13px;color:var(--mute)}
+.side dl{margin:0}
+.side dt{font-weight:700;margin-top:16px}
+.side dd{margin:2px 0 0}
+.side .chips{margin-top:8px}
+.video{aspect-ratio:16/9;width:100%;border:0;border-radius:8px;background:#000}
+section{margin-top:34px}
 .prose p{margin:0 0 1em;white-space:pre-line}
+.review{border-left:4px solid var(--teal);background:var(--soft);padding:16px 20px;border-radius:0 8px 8px 0}
+
+/* სათაურის ზოლი (ჟანრი, პიროვნება, ძებნა) */
+.band{background:var(--navy2);color:#fff;padding:26px 0}
+.band h1{margin:0;font-size:clamp(26px,3.6vw,34px)}
+.band p{margin:4px 0 0;opacity:.75}
+.band .row{gap:24px}
+
+/* ფუტერი */
+.site-foot{background:var(--navy2);color:#fff;padding-block:40px;font-size:14px}
+.site-foot .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
+.site-foot p{margin:0;max-width:680px;opacity:.85}
+.site-foot a{color:var(--green)}
+
+/* ადმინი */
 table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .form{display:grid;gap:14px;max-width:820px}.form label{display:grid;gap:4px;color:var(--mute);font-size:14px}
-.note{padding:12px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line);margin-bottom:20px}
+.note{padding:12px 16px;border-radius:8px;background:var(--soft);border:1px solid var(--line);margin-bottom:20px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
