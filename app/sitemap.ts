@@ -2,7 +2,8 @@ import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/db';
 import { siteUrl } from '@/lib/format';
 
-export const revalidate = 3600;
+// ბაზა build-ის დროს მიუწვდომელია (Railway private network), ამიტომ რენდერი მოთხოვნისას
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();

@@ -12,10 +12,10 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
         where: {
           published: true,
           OR: [
-            { title: { contains: q } },
-            { titleKa: { contains: q } },
-            { originalTitle: { contains: q } },
-            { credits: { some: { person: { name: { contains: q } } } } },
+            { title: { contains: q, mode: 'insensitive' } },
+            { titleKa: { contains: q, mode: 'insensitive' } },
+            { originalTitle: { contains: q, mode: 'insensitive' } },
+            { credits: { some: { person: { name: { contains: q, mode: 'insensitive' } } } } },
           ],
         },
         orderBy: { year: 'desc' },

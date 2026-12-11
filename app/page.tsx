@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { prisma } from '@/lib/db';
 import MovieCard from '@/components/MovieCard';
 
-export const revalidate = 600;
+// ბაზა build-ის დროს მიუწვდომელია (Railway private network), ამიტომ რენდერი მოთხოვნისას
+export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   const [movies, genres] = await Promise.all([

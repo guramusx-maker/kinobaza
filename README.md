@@ -9,7 +9,7 @@ Next.js 15 + Prisma. ფილმები შემოდის TMDB-დან,
 2. ```bash
    npm install
    cp .env.example .env        # შეავსე TMDB_TOKEN, ADMIN_PASSWORD, SESSION_SECRET, SITE_URL
-   npx prisma migrate dev --name init
+   npx prisma db push
    npm run dev
    ```
 3. გახსენი http://localhost:3000/admin, შედი პაროლით და მოძებნე ფილმი TMDB-ზე → „დამატება“.
@@ -42,11 +42,12 @@ TMDB-ის ქულა კი შეიძლება „spam structured data
 
 ## განთავსება
 
-- **VPS (მარტივი):** SQLite-ით პირდაპირ მუშაობს. `npm run build && npm start`, წინ Nginx + HTTPS.
-- **Vercel:** SQLite იქ არ ინახება. `prisma/schema.prisma`-ში `provider = "postgresql"`, `DATABASE_URL`
-  ჩასვი Neon/Supabase-ის Postgres-იდან, შემდეგ `npx prisma migrate deploy`. Postgres-ზე ძებნა
-  case-insensitive რომ იყოს, `app/search/page.tsx`-ში `contains`-ს დაუმატე `mode: 'insensitive'`.
-- გაშვების შემდეგ Google Search Console-ში დაამატე საიტი და გაუგზავნე `SITE_URL/sitemap.xml`.
+პროექტი Postgres-ზეა და Railway-ზეა გაშვებული: Postgres სერვისი + ვებ-სერვისი ამ საცავიდან.
+`npm start` ჯერ ბაზის სქემას ასინქრონებს (`prisma db push`), მერე უშვებს Next.js-ს.
+Railway-ზე ცვლადები: `DATABASE_URL` (Postgres-ის მითითება), `SITE_URL`, `ADMIN_PASSWORD`,
+`SESSION_SECRET`, `TMDB_TOKEN`. ყოველი push `main`-ზე ავტომატურად ახალ deploy-ს უშვებს.
+
+გაშვების შემდეგ Google Search Console-ში დაამატე საიტი და გაუგზავნე `SITE_URL/sitemap.xml`.
 
 ## TMDB-ის პირობები
 
