@@ -29,6 +29,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <form action="/search" role="search">
               <input name="q" type="search" placeholder="ძებნა…" aria-label="ძებნა" />
             </form>
+            <Link href="/search" className="search-ico" aria-label="ძებნა">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="M15.5 15.5 21 21" />
+              </svg>
+            </Link>
           </div>
         </header>
         <main>{children}</main>
