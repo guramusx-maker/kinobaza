@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // Postgres-ისთვის: "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Movie {
+  id              Int      @id @default(autoincrement())
+  tmdbId          Int      @unique
+  imdbId          String?
+  slug            String   @unique
+  title           String                 // ინგლისური სათაური (TMDB)
+  titleKa         String   @default("")  // ქართული სათაური (შენი ან TMDB)
+  originalTitle   String   @default("")
+  tagline         String   @default("")
+  overview        String   @default("")  // TMDB-ის აღწერა (ინგლისური)
+  overviewKa      String   @default("")  // ქართული აღწერა — SEO-სთვის მთავარი
+  review          String   @default("")  // შენი რეცენზია / საინტერესო ფაქტები
+  metaDescription String   @default("")  // სურვილისამებრ: Google-ის snippet
+  releaseDate     String   @default("")
+  year            Int?
+  runtime         Int?
+  posterPath      String?
+  backdropPath    String?
+  tmdbRating      Float?
+  tmdbVotes       Int?
+  countries       String   @default("")
+  languages       String   @default("")
+  trailerKey      String?                // YouTube ვიდეოს ID
+  published       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  genres          Genre[]
+  credits         Credit[]
+
+  @@index([published, year])
+}
+
+model Genre {
+  id     Int     @id @default(autoincrement())
+  tmdbId Int     @unique
+  name   String
+  slug   String  @unique
+  movies Movie[]
+}
+
+model Person {
+  id          Int      @id @default(autoincrement())
+  tmdbId      Int      @unique
+  name        String
+  slug        String   @unique
+  profilePath String?
+  credits     Credit[]
+}
+
+model Credit {
+  id        Int    @id @default(autoincrement())
+  movieId   Int
+  personId  Int
+  role      String // CAST | DIRECTOR | WRITER
+  character String @default("")
+  order     Int    @default(0)
+  movie     Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  person    Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@index([movieId])
+  @@index([personId])
+}
