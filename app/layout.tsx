@@ -1,6 +1,7 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { siteUrl } from '@/lib/format';
+import AppShell from '@/components/AppShell';
 import '@fontsource/firago/400.css';
 import '@fontsource/firago/500.css';
 import '@fontsource/firago/600.css';
@@ -13,6 +14,17 @@ export const metadata: Metadata = {
   title: { default: 'კინობაზა — ფილმები და სერიალები ქართულად', template: '%s | კინობაზა' },
   description: 'ფილმები და სერიალები ქართულად: აღწერები, მსახიობები, რეჟისორები, ჟანრები, რეიტინგი და ტრეილერები.',
   openGraph: { siteName: 'კინობაზა', locale: 'ka_GE', type: 'website' },
+  applicationName: 'კინობაზა',
+  appleWebApp: { capable: true, title: 'კინობაზა', statusBarStyle: 'black-translucent' },
+  icons: { icon: '/favicon-48.png', apple: '/apple-touch-icon.png' },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#032541',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -38,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <main>{children}</main>
+        <AppShell />
         <footer className="site-foot">
           <div className="wrap">
             <Link href="/" className="logo">კინობაზა</Link>

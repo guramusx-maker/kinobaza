@@ -24,7 +24,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
       <div className="band">
         <div className="wrap">
           <form action="/search" role="search" className="row">
-            <input name="q" type="search" defaultValue={q} placeholder="მოძებნე ფილმი, სერიალი ან მსახიობი…" aria-label="ძებნა" style={{ flex: '1 1 260px', width: 'auto' }} />
+            <input name="q" type="search" defaultValue={q} autoFocus={!q} placeholder="მოძებნე ფილმი, სერიალი ან მსახიობი…" aria-label="ძებნა" style={{ flex: '1 1 260px', width: 'auto' }} />
             <button className="pri">ძებნა</button>
           </form>
         </div>

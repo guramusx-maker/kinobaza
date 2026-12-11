@@ -14,7 +14,8 @@ h2{font-size:22px}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 
 /* ჰედერი */
-.site-head{background:var(--navy2);color:#fff;position:sticky;top:0;z-index:20}
+.site-head{background:var(--navy2);color:#fff;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+html{-webkit-tap-highlight-color:transparent}
 .site-head .wrap{display:flex;gap:28px;align-items:center;min-height:60px}
 .logo{font-weight:800;font-size:26px;letter-spacing:-.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;flex:none}
 .logo:hover{color:transparent}
@@ -28,10 +29,24 @@ h2{font-size:22px}
 @media(max-width:700px){
   .site-head .wrap{gap:16px;min-height:56px}
   .logo{font-size:21px}
-  .site-head nav{gap:14px;font-size:15px}
+  .site-head nav{display:none}
   .site-head form{display:none}
   .search-ico{display:grid}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 }
+
+/* ქვედა ნავიგაცია — მხოლოდ ტელეფონზე, როგორც აპში */
+.tabbar{display:none}
+@media(max-width:700px){
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgb(3 37 65/.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid rgb(255 255 255/.08)}
+  .tabbar a{display:grid;justify-items:center;gap:3px;min-height:48px;padding-top:4px;color:rgb(255 255 255/.6);font-size:11px;font-weight:600;user-select:none;-webkit-user-select:none}
+  .tabbar a svg{width:24px;height:24px}
+  .tabbar a.on{color:var(--teal)}
+  .tabbar a:hover{color:#fff}
+}
+@media(display-mode:standalone){body{overscroll-behavior-y:none}}
 
 /* ფორმები და ღილაკები */
 input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;width:100%}
@@ -134,6 +149,7 @@ section{margin-top:34px}
 
 /* ფუტერი */
 .site-foot{background:var(--navy2);color:#fff;padding-block:40px;font-size:14px}
+@media(max-width:700px){.site-foot{padding-block:28px}}
 .site-foot .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
 .site-foot p{margin:0;max-width:680px;opacity:.85}
 .site-foot a{color:var(--green)}
