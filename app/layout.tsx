@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { siteUrl } from '@/lib/format';
+import '@fontsource/firago/400.css';
+import '@fontsource/firago/500.css';
+import '@fontsource/firago/600.css';
+import '@fontsource/firago/700.css';
+import '@fontsource/firago/800.css';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -13,13 +18,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ka">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;800&display=swap"
-        />
-      </head>
       <body>
         <header className="site-head">
           <div className="wrap">
